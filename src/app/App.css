@@ -4,34 +4,20 @@
     }
 }
 
-.page-enter {
-    opacity: 0;
-    transform: translateY(18px);
+.page-transition {
+    animation: page-fade-in 300ms ease-out both;
 }
 
-.page-enter-active {
-    opacity: 1;
-    transform: translateY(0);
-    transition: opacity 300ms ease-out, transform 300ms ease-out;
-}
+@keyframes page-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
 
-.page-exit {
-    opacity: 1;
-    transform: translateY(0);
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 0;
-}
-
-.page-exit-active {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 0;
-    opacity: 0;
-    transform: translateY(-18px);
-    transition: opacity 300ms ease-out, transform 300ms ease-out;
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 @media (min-width: 1400px) {
