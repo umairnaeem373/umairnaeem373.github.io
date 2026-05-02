@@ -1,9 +1,10 @@
 const logotext = "M. Umair";
-import img from './assets/images/amazona-home.png'
-import img2 from './assets/images/freight.png'
-import img3 from './assets/images/little-stars.png'
-import img4 from './assets/images/fix-my-ride.png'
-import img0 from './assets/images/shop-hub.png'
+import img from './assets/images/razorsell.jpg'
+import img2 from './assets/images/freight.jpg'
+import img3 from './assets/images/little-stars.jpg'
+import img4 from './assets/images/fix-my-ride.jpg'
+import img0 from './assets/images/shop-hub.jpg'
+import img5 from './assets/images/jiniride.jpg'
 const meta = {
   title: "M. Umair Naeem",
   description:
@@ -109,6 +110,11 @@ const services = [
 const dataportfolio = [
   
   {
+    img: img5,
+    description: "JiniRide",
+    link: "https://jiniride.com/",
+  },
+  {
     img: img2,
     description: "FreightPK",
     link: "https://trucking-web-coral.vercel.app/",
@@ -132,8 +138,8 @@ const dataportfolio = [
   },
   {
     img,
-    description: "E-Commerce Website-Amazona",
-    link: "https://umairnaeem373.github.io/E-commerce-amazona/",
+    description: "RazorSell",
+    link: "https://razorsell.vercel.app/",
   },
 ];
 
