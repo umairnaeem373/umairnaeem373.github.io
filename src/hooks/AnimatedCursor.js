@@ -4,8 +4,6 @@ const IsDevice = (() => {
     if (typeof navigator == 'undefined') return
   
     let ua = navigator.userAgent
-
-    console.log(ua , navigator)
   
     return {
       info: ua,
@@ -205,52 +203,45 @@ function CursorCore({
     }, [isVisible])
   
     useEffect(() => {
-      const clickableEls = document.querySelectorAll(clickables.join(','))
-  
-      clickableEls.forEach((el) => {
-        el.style.cursor = 'none'
-  
-        el.addEventListener('mouseover', () => {
-          setIsActive(true)
-        })
-        el.addEventListener('click', () => {
+      document.body.style.cursor = 'none'
+      return () => {
+        document.body.style.cursor = ''
+      }
+    }, [])
+
+    useEffect(() => {
+      const clickableEls = Array.from(document.querySelectorAll(clickables.join(',')))
+
+      const handlers = {
+        mouseover: () => setIsActive(true),
+        click: () => {
           setIsActive(true)
           setIsActiveClickable(false)
-        })
-        el.addEventListener('mousedown', () => {
-          setIsActiveClickable(true)
-        })
-        el.addEventListener('mouseup', () => {
-          setIsActive(true)
-        })
-        el.addEventListener('mouseout', () => {
+        },
+        mousedown: () => setIsActiveClickable(true),
+        mouseup: () => setIsActive(true),
+        mouseout: () => {
           setIsActive(false)
           setIsActiveClickable(false)
+        }
+      }
+
+      clickableEls.forEach((el) => {
+        el.style.cursor = 'none'
+        Object.entries(handlers).forEach(([event, handler]) => {
+          el.addEventListener(event, handler)
         })
       })
   
       return () => {
         clickableEls.forEach((el) => {
-          el.removeEventListener('mouseover', () => {
-            setIsActive(true)
-          })
-          el.removeEventListener('click', () => {
-            setIsActive(true)
-            setIsActiveClickable(false)
-          })
-          el.removeEventListener('mousedown', () => {
-            setIsActiveClickable(true)
-          })
-          el.removeEventListener('mouseup', () => {
-            setIsActive(true)
-          })
-          el.removeEventListener('mouseout', () => {
-            setIsActive(false)
-            setIsActiveClickable(false)
+          el.style.cursor = ''
+          Object.entries(handlers).forEach(([event, handler]) => {
+            el.removeEventListener(event, handler)
           })
         })
       }
-    }, [isActive, clickables])
+    }, [clickables])
   
     // Cursor Styles
     const styles = {
@@ -280,9 +271,6 @@ function CursorCore({
         ...(outerStyle && outerStyle)
       }
     }
-  
-    // Hide / Show global cursor
-    document.body.style.cursor = 'none'
   
     return (
       <React.Fragment>

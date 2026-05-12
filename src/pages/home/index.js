@@ -4,58 +4,62 @@ import { Helmet, HelmetProvider } from "react-helmet-async";
 import Typewriter from "typewriter-effect";
 import { introdata, meta } from "../../content_option";
 import { Link } from "react-router-dom";
-import profilePic from '../../assets/images/profile.jpg'
+import profilePic from "../../assets/images/profile.jpg";
+
+const prefersReducedMotion = () =>
+  typeof window !== "undefined" &&
+  window.matchMedia &&
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 export const Home = () => {
+  const animatedStrings = [
+    introdata.animated.first,
+    introdata.animated.second,
+    introdata.animated.third,
+  ];
+
   return (
     <HelmetProvider>
       <section id="home" className="home">
         <Helmet>
           <meta charSet="utf-8" />
-          <title> {meta.title}</title>
+          <title>{meta.title}</title>
           <meta name="description" content={meta.description} />
         </Helmet>
-        <div className="intro_sec d-block d-lg-flex align-items-center ">
+        <div className="intro_sec d-block d-lg-flex align-items-center">
           <div
             className="h_bg-image order-1 order-lg-2 h-100"
             style={{ backgroundImage: `url(${profilePic})` }}
-          >
-            <img src=""/>
-          </div>
+            role="img"
+            aria-label="Portrait of Muhammad Umair"
+          />
           <div className="text order-2 order-lg-1 h-100 d-lg-flex justify-content-center">
-            <div className="align-self-center ">
+            <div className="align-self-center w-100">
               <div className="intro mx-auto">
-                <h2 className="mb-1x">{introdata.title}</h2>
-                <h1 className="fluidz-48 mb-1x">
-                  <Typewriter
-                    options={{
-                      strings: [
-                        introdata.animated.first,
-                        introdata.animated.second,
-                        introdata.animated.third,
-                      ],
-                      autoStart: true,
-                      loop: true,
-                      deleteSpeed: 10,
-                    }}
-                  />
+                <span className="eyebrow mb-3">Full Stack Developer</span>
+                <h2 className="intro__name">{introdata.title}</h2>
+                <h1 className="intro__headline">
+                  {prefersReducedMotion() ? (
+                    introdata.animated.first
+                  ) : (
+                    <Typewriter
+                      options={{
+                        strings: animatedStrings,
+                        autoStart: true,
+                        loop: true,
+                        deleteSpeed: 12,
+                        delay: 60,
+                      }}
+                    />
+                  )}
                 </h1>
-                <p className="mb-1x">{introdata.description}</p>
-                <div className="intro_btn-action pb-5">
-                  <Link to="/portfolio" className="text_2">
-                    <div id="button_p" className="ac_btn btn ">
-                      My Portfolio
-                      <div className="ring one"></div>
-                      <div className="ring two"></div>
-                      <div className="ring three"></div>
-                    </div>
+                <p className="intro__description">{introdata.description}</p>
+                <div className="intro_btn-action">
+                  <Link to="/portfolio" className="ac_btn ac_btn--primary">
+                    My Portfolio <span aria-hidden="true">↗</span>
                   </Link>
-                  <Link to="/contact">
-                    <div id="button_h" className="ac_btn btn">
-                      Contact Me
-                      <div className="ring one"></div>
-                      <div className="ring two"></div>
-                      <div className="ring three"></div>
-                    </div>
+                  <Link to="/contact" className="ac_btn ac_btn--outline">
+                    Contact Me
                   </Link>
                 </div>
               </div>

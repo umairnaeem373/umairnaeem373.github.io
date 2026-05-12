@@ -5,16 +5,19 @@
 }
 
 .page-enter {
-    transform: translateY(100%);
+    opacity: 0;
+    transform: translateY(18px);
 }
 
 .page-enter-active {
-    transform: translateY(0%);
-    transition: all 400ms ease-out;
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 300ms ease-out, transform 300ms ease-out;
 }
 
 .page-exit {
-    transform: translateY(0%);
+    opacity: 1;
+    transform: translateY(0);
     position: absolute;
     left: 0;
     right: 0;
@@ -26,8 +29,9 @@
     left: 0;
     right: 0;
     top: 0;
-    transform: translateY(-130%);
-    transition: all 400ms ease-out;
+    opacity: 0;
+    transform: translateY(-18px);
+    transition: opacity 300ms ease-out, transform 300ms ease-out;
 }
 
 @media (min-width: 1400px) {

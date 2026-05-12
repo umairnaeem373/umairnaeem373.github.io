@@ -1,83 +1,120 @@
 .po_items_ho {
-    column-count: 2;
-    column-width: 15em;
-    -moz-column-width: 15em;
-    -webkit-column-width: 15em;
-    column-gap: 2rem;
-    -moz-column-gap: 2rem;
-    -webkit-column-gap: 2rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
 }
 
 .po_item {
-    display: inline-block;
-    width: 100%;
-    text-align: center;
-    margin: 0.5rem auto;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+    transition: border-color 250ms ease, box-shadow 250ms ease, transform 250ms ease;
+}
+
+.po_item:hover,
+.po_item:focus-within {
+    border-color: var(--border-strong);
+    box-shadow: 0 14px 30px rgb(0 0 0 / 22%);
+    transform: translateY(-3px);
+}
+
+.po_item__media {
+    display: block;
     position: relative;
-    background: var(--secondary-color);
-    padding: 6px;
-    border: 1px solid var(--secondary-color);
-    transition: 0.3s ease;
-    font-size: 0;
-    min-height: 300px;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--primary-color);
 }
 
-.po_item img {
-    min-height: 280px;
-    max-width: 100%;
-    object-fit: cover;
-}
-
-.po_item .content {
-    position: absolute;
-    height: 0;
-    width: 0;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    background: var(--overlay-color);
-    z-index: 1;
-    display: flex;
-    justify-content: center;
-    flex-direction: column;
-    align-items: center;
-    height: 100%;
+.po_item__media img {
+    display: block;
     width: 100%;
-    transition: 0.3s ease-in-out;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1), filter 400ms ease;
+}
+
+.po_item:hover .po_item__media img,
+.po_item:focus-within .po_item__media img {
+    transform: scale(1.04);
+    filter: brightness(0.75);
+}
+
+.po_item__overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--overlay-color);
+    color: var(--text-color);
+    font-family: Marcellus;
+    font-size: 1.15rem;
+    letter-spacing: 0.1em;
     opacity: 0;
-    border: 1px solid black;
+    transition: opacity 250ms ease;
 }
 
-.po_item .content {
-    opacity: 0;
-    transition-delay: 1s;
-    transition: 0.3s ease;
-    font-size: 20px;
-}
-
-.po_item:hover {
-    box-shadow: 0 10px 15px 0 rgba(0, 0, 0, 0.25);
-}
-
-.po_item:hover .content {
-    height: calc(100% - 30px);
-    width: calc(100% - 30px);
+.po_item:hover .po_item__overlay,
+.po_item:focus-within .po_item__overlay {
     opacity: 1;
 }
 
-.po_item:hover .content {
-    opacity: 1;
-    color: var(--secondary-color);
+.po_item__media:hover .po_item__overlay,
+.po_item__media:focus-visible .po_item__overlay {
+    color: var(--text-color-3);
 }
 
-.po_item .content a {
-    border: solid 1px var(--text-color);
-    padding: 4px 8px;
-    text-align: center;
-    font-size: 1rem;
+.po_item__caption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 18px 20px;
+    border-top: 1px solid var(--border-color);
 }
 
-.po_item .content a:hover {
-    background: var(--bg-color);
-    text-decoration: none;
+.po_item__title {
+    font-size: 1.2rem;
+    color: var(--text-color);
+    margin: 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.po_item__link {
+    flex-shrink: 0;
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-color-3);
+    white-space: nowrap;
+}
+
+.po_item__link:hover,
+.po_item__link:focus-visible {
+    color: var(--text-color);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+@media (max-width: 767.98px) {
+    .po_items_ho {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.5rem;
+    }
+
+    .po_item__media img,
+    .po_item:hover .po_item__media img {
+        transform: none;
+        filter: none;
+    }
+
+    .po_item__overlay {
+        display: none;
+    }
 }

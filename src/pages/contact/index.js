@@ -2,9 +2,8 @@ import React, { useState } from "react";
 import * as emailjs from "emailjs-com";
 import "./style.css";
 import { Helmet, HelmetProvider } from "react-helmet-async";
-import { meta } from "../../content_option";
+import { meta, contactConfig } from "../../content_option";
 import { Container, Row, Col, Alert } from "react-bootstrap";
-import { contactConfig } from "../../content_option";
 
 export const ContactUs = () => {
   const [formData, setFormdata] = useState({
@@ -19,7 +18,7 @@ export const ContactUs = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    setFormdata({ loading: true });
+    setFormdata((prev) => ({ ...prev, loading: true, show: false }));
 
     const templateParams = {
       from_name: formData.email,
@@ -38,30 +37,31 @@ export const ContactUs = () => {
       .then(
         (result) => {
           console.log(result.text);
-          setFormdata({
+          setFormdata((prev) => ({
+            ...prev,
             loading: false,
-            alertmessage: "SUCCESS! ,Thank you for your messege",
+            message: "",
+            alertmessage: "Thanks for reaching out — your message has been sent.",
             variant: "success",
             show: true,
-          });
+          }));
         },
         (error) => {
           console.log(error.text);
-          setFormdata({
-            alertmessage: `Faild to send!,${error.text}`,
+          setFormdata((prev) => ({
+            ...prev,
+            loading: false,
+            alertmessage: `Could not send your message: ${error.text}. Please try again or email ${contactConfig.YOUR_EMAIL} directly.`,
             variant: "danger",
             show: true,
-          });
-          document.getElementsByClassName("co_alert")[0].scrollIntoView();
+          }));
+          document.querySelector(".co_alert")?.scrollIntoView({ behavior: "smooth", block: "center" });
         }
       );
   };
 
   const handleChange = (e) => {
-    setFormdata({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
+    setFormdata((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
   return (
@@ -74,64 +74,70 @@ export const ContactUs = () => {
         </Helmet>
         <Row className="mb-5 mt-3 pt-md-3">
           <Col lg="8">
-            <h1 className="display-4 mb-4">Contact Me</h1>
-            <hr className="t_border my-4 ml-0 text-left" />
+            <span className="eyebrow">Let’s Connect</span>
+            <h1 className="display-4 mb-0 mt-2">Contact Me</h1>
+            <hr className="section-rule" />
           </Col>
         </Row>
         <Row className="sec_sp">
           <Col lg="12">
-            <Alert
-              //show={formData.show}
-              variant={formData.variant}
-              className={`rounded-0 co_alert ${
-                formData.show ? "d-block" : "d-none"
-              }`}
-              onClose={() => setFormdata({ show: false })}
-              dismissible
-            >
-              <p className="my-0">{formData.alertmessage}</p>
-            </Alert>
+            <div aria-live="polite">
+              <Alert
+                variant={formData.variant || "info"}
+                className={`rounded-0 co_alert ${formData.show ? "d-block" : "d-none"}`}
+                onClose={() => setFormdata((prev) => ({ ...prev, show: false }))}
+                dismissible
+              >
+                <p className="my-0">{formData.alertmessage}</p>
+              </Alert>
+            </div>
           </Col>
           <Col lg="5" className="mb-5">
-            <h3 className="color_sec py-4">Get in touch</h3>
-            <address>
-              <strong>Email:</strong>{" "}
-              <a href={`mailto:${contactConfig.YOUR_EMAIL}`}>
-                {contactConfig.YOUR_EMAIL}
-              </a>
-              <br />
-              <br />
-              {contactConfig.hasOwnProperty("YOUR_FONE") ? (
-                <p>
-                  <strong>Phone:</strong> {contactConfig.YOUR_FONE}
-                </p>
-              ) : (
-                ""
+            <h3 className="about__section-title">Get in Touch</h3>
+            <address className="contact__details mt-4">
+              <div className="contact__detail">
+                <span className="contact__label">Email</span>
+                <a href={`mailto:${contactConfig.YOUR_EMAIL}`}>
+                  {contactConfig.YOUR_EMAIL}
+                </a>
+              </div>
+              {contactConfig.YOUR_FONE && (
+                <div className="contact__detail">
+                  <span className="contact__label">Phone</span>
+                  <a href={`tel:${contactConfig.YOUR_FONE.replace(/\s+/g, "")}`}>
+                    {contactConfig.YOUR_FONE}
+                  </a>
+                </div>
               )}
             </address>
-            <p>{contactConfig.description}</p>
+            <p className="mt-4">{contactConfig.description}</p>
           </Col>
           <Col lg="7" className="d-flex align-items-center">
             <form onSubmit={handleSubmit} className="contact__form w-100">
-              <Row>
-                <Col lg="6" className="form-group">
+              <Row className="g-4">
+                <Col md="6">
+                  <label className="contact__label" htmlFor="name">Name</label>
                   <input
                     className="form-control"
                     id="name"
                     name="name"
-                    placeholder="Name"
+                    placeholder="Your name"
+                    autoComplete="name"
                     value={formData.name || ""}
                     type="text"
                     required
                     onChange={handleChange}
                   />
                 </Col>
-                <Col lg="6" className="form-group">
+                <Col md="6">
+                  <label className="contact__label" htmlFor="email">Email</label>
                   <input
-                    className="form-control rounded-0"
+                    className="form-control"
                     id="email"
                     name="email"
-                    placeholder="Email"
+                    placeholder="you@example.com"
+                    autoComplete="email"
+                    spellCheck={false}
                     type="email"
                     value={formData.email || ""}
                     required
@@ -139,29 +145,34 @@ export const ContactUs = () => {
                   />
                 </Col>
               </Row>
-              <textarea
-                className="form-control rounded-0"
-                id="message"
-                name="message"
-                placeholder="Message"
-                rows="5"
-                value={formData.message}
-                onChange={handleChange}
-                required
-              ></textarea>
-              <br />
-              <Row>
-                <Col lg="12" className="form-group">
-                  <button className="btn ac_btn" type="submit">
-                    {formData.loading ? "Sending..." : "Send"}
-                  </button>
-                </Col>
-              </Row>
+              <div className="mt-4">
+                <label className="contact__label" htmlFor="message">Message</label>
+                <textarea
+                  className="form-control"
+                  id="message"
+                  name="message"
+                  placeholder="Tell me about your project…"
+                  rows="5"
+                  value={formData.message || ""}
+                  onChange={handleChange}
+                  required
+                />
+              </div>
+              <div className="mt-4">
+                <button
+                  className="btn ac_btn ac_btn--primary"
+                  type="submit"
+                  disabled={formData.loading}
+                  aria-busy={formData.loading}
+                >
+                  {formData.loading ? "Sending…" : "Send Message"}
+                </button>
+              </div>
             </form>
           </Col>
         </Row>
       </Container>
-      <div className={formData.loading ? "loading-bar" : "d-none"}></div>
+      <div className={formData.loading ? "loading-bar" : "d-none"} aria-hidden="true"></div>
     </HelmetProvider>
   );
 };

@@ -19,19 +19,26 @@ function _ScrollToTop(props) {
 }
 const ScrollToTop = withRouter(_ScrollToTop);
 
+const canUseCustomCursor = () =>
+  typeof window !== "undefined" &&
+  window.matchMedia &&
+  window.matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)").matches;
+
 export default function App() {
   return (
     <Router basename={process.env.PUBLIC_URL}>
-      <div className="cursor__dot">
-        <AnimatedCursor
-          innerSize={15}
-          outerSize={15}
-          color="255, 255 ,255"
-          outerAlpha={0.4}
-          innerScale={0.7}
-          outerScale={5}
-        />
-      </div>
+      {canUseCustomCursor() && (
+        <div className="cursor__dot">
+          <AnimatedCursor
+            innerSize={10}
+            outerSize={10}
+            color="224, 82, 70"
+            outerAlpha={0.35}
+            innerScale={0.6}
+            outerScale={4}
+          />
+        </div>
+      )}
       <ScrollToTop>
         <Headermain />
         <AppRoutes />

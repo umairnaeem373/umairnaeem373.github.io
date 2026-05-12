@@ -1,19 +1,70 @@
+.contact__label {
+    display: block;
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted-color);
+    margin-bottom: 0.6rem;
+}
+
+.contact__details {
+    margin-bottom: 0;
+}
+
+.contact__detail + .contact__detail {
+    margin-top: 1.25rem;
+}
+
+.contact__detail a {
+    font-size: 1.05rem;
+    color: var(--text-color);
+    overflow-wrap: anywhere;
+}
+
+.contact__detail a:hover {
+    color: var(--text-color-3);
+}
+
 .contact__form .form-control {
-    padding: 1.375rem .75rem;
+    padding: 0.85rem 1rem;
     line-height: 1.5;
     color: var(--text-color);
-    background-color: var(--bg-color);
-    border-radius: 0 !important;
-    border: 1px solid var(--secondary-color);
+    background-color: var(--card-bg);
+    border-radius: 0;
+    border: 1px solid var(--border-color);
+    transition: border-color 180ms ease, box-shadow 180ms ease;
 }
 
-.contact__form input.form-control {
-    margin-bottom: 2em;
-    height: calc(2.5em + .75rem + 2px);
+.contact__form .form-control::placeholder {
+    color: var(--muted-color);
+    opacity: 0.7;
 }
 
-button.btn.ac_btn:hover {
-    color: var(--secondary-color);
+.contact__form .form-control:hover {
+    border-color: var(--border-strong);
+}
+
+.contact__form .form-control:focus {
+    color: var(--text-color);
+    background-color: var(--card-bg);
+    border-color: var(--text-color-3);
+    box-shadow: 0 0 0 2px rgb(224 82 70 / 18%);
+}
+
+.contact__form .btn:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+.co_alert {
+    border: 1px solid var(--border-color);
+    border-radius: 0;
+}
+
+.co_alert p {
+    color: inherit;
 }
 
 .loading-bar {
@@ -23,22 +74,22 @@ button.btn.ac_btn:hover {
     right: 0;
     height: 10px;
     z-index: 999999999;
-    background: var(--text-color);
+    background: var(--text-color-3);
     transform: translateX(100%);
     animation: shift-rightwards 1s ease-in-out infinite;
-    animation-delay: .3s;
+    animation-delay: 0.3s;
 }
 
 @keyframes shift-rightwards {
     0% {
         transform: translateX(-100%);
     }
-    40% {
-        transform: translateX(0%);
-    }
+
+    40%,
     60% {
         transform: translateX(0%);
     }
+
     100% {
         transform: translateX(100%);
     }

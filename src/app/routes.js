@@ -13,8 +13,8 @@ const AnimatedRoutes = withRouter(({ location }) => (
     <CSSTransition
       key={location.key}
       timeout={{
-        enter: 400,
-        exit: 400,
+        enter: 300,
+        exit: 300,
       }}
       classNames="page"
       unmountOnExit
