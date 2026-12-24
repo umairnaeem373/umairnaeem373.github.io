@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/static/css/main.c3646b2e.css",
-    "main.js": "/static/js/main.2c16f328.js",
+    "main.css": "/static/css/main.f723c721.css",
+    "main.js": "/static/js/main.ae8b2174.js",
     "static/media/jiniride.jpg": "/static/media/jiniride.5a09d675e43fb88f45ad.jpg",
     "static/media/shop-hub.jpg": "/static/media/shop-hub.d75ea99417f10c60548d.jpg",
     "static/media/profile.jpg": "/static/media/profile.758a9d814c8995ac7130.jpg",
@@ -12,7 +12,7 @@
     "index.html": "/index.html"
   },
   "entrypoints": [
-    "static/css/main.c3646b2e.css",
-    "static/js/main.2c16f328.js"
+    "static/css/main.f723c721.css",
+    "static/js/main.ae8b2174.js"
   ]
 }
