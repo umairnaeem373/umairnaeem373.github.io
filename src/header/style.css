@@ -4,6 +4,11 @@
     padding-right: 10px;
 }
 
+.site__header > .d-flex {
+    position: relative;
+    z-index: 2;
+}
+
 .nav_ac {
     padding: 0 18px;
     margin: 0;
@@ -95,6 +100,7 @@
     position: fixed;
     top: 0;
     width: 100%;
+    z-index: 1;
     visibility: hidden;
     pointer-events: none;
 }
@@ -159,20 +165,27 @@
 }
 
 .menu__container {
-    padding-top: 20vh;
-    padding-bottom: 20vh;
+    padding-top: 16vh;
+    padding-bottom: 16vh;
 }
 
 @media (min-width: 992px) {
     .menu__container {
         margin-left: 33.3333%;
-        padding-top: 10vh;
-        padding-bottom: 10vh;
+        padding-top: 0;
+        padding-bottom: 0;
     }
 }
 
 .the_menu {
-    padding: 0;
+    padding: 14vh 0;
+    margin: 0;
+}
+
+@media (min-width: 992px) {
+    .the_menu {
+        padding: 12vh 0;
+    }
 }
 
 .the_menu .menu_item > a {
