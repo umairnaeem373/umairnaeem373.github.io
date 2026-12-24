@@ -1,17 +1,18 @@
 {
   "files": {
-    "main.css": "/static/css/main.c699ac57.css",
-    "main.js": "/static/js/main.4526a84e.js",
-    "static/media/shop-hub.png": "/static/media/shop-hub.b17001ac6afe7a68ca4c.png",
-    "static/media/fix-my-ride.png": "/static/media/fix-my-ride.6034f5dca5f2a10083fb.png",
-    "static/media/little-stars.png": "/static/media/little-stars.6e4d0ab0c050cb383196.png",
-    "static/media/amazona-home.png": "/static/media/amazona-home.27f48af6eda9ac7a0c2e.png",
+    "main.css": "/static/css/main.c6ebf50f.css",
+    "main.js": "/static/js/main.db373b5a.js",
+    "static/media/jiniride.jpg": "/static/media/jiniride.5a09d675e43fb88f45ad.jpg",
+    "static/media/shop-hub.jpg": "/static/media/shop-hub.d75ea99417f10c60548d.jpg",
     "static/media/profile.jpg": "/static/media/profile.758a9d814c8995ac7130.jpg",
-    "static/media/freight.png": "/static/media/freight.cbef0416484d9447cd0b.png",
+    "static/media/fix-my-ride.jpg": "/static/media/fix-my-ride.4b690a9e103451b21c72.jpg",
+    "static/media/little-stars.jpg": "/static/media/little-stars.f98abd50cb2bded22fe7.jpg",
+    "static/media/freight.jpg": "/static/media/freight.1b07aacff3e605b567c0.jpg",
+    "static/media/razorsell.jpg": "/static/media/razorsell.291673cba837fe7865b7.jpg",
     "index.html": "/index.html"
   },
   "entrypoints": [
-    "static/css/main.c699ac57.css",
-    "static/js/main.4526a84e.js"
+    "static/css/main.c6ebf50f.css",
+    "static/js/main.db373b5a.js"
   ]
 }
