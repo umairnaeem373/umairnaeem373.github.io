@@ -14,6 +14,13 @@
 </head>
 
 <body>
+    <script>
+        var redirect = sessionStorage.getItem("redirect");
+        if (redirect) {
+            sessionStorage.removeItem("redirect");
+            history.replaceState(null, "", redirect);
+        }
+    </script>
     <noscript>You need to enable JavaScript to run this app.</noscript>
     <div id="root"></div>
 </body>
